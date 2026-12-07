@@ -32,6 +32,13 @@ def test_root_answers_platform_health_checks(client: TestClient) -> None:
     assert response.json() == {"service": "kavach", "docs": "/docs", "health": "/healthz"}
 
 
+def test_favicon_is_an_empty_cacheable_response(client: TestClient) -> None:
+    response = client.get("/favicon.ico")
+    assert response.status_code == 204
+    assert response.content == b""
+    assert response.headers["cache-control"] == "public, max-age=86400"
+
+
 def test_security_headers_present(client: TestClient) -> None:
     headers = client.get("/healthz").headers
     assert "frame-ancestors 'none'" in headers["content-security-policy"]

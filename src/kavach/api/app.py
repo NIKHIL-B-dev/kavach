@@ -22,7 +22,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from kavach import __version__
 from kavach.api.schemas import (
@@ -148,6 +148,11 @@ def create_app(
     @app.get("/", include_in_schema=False)
     async def root() -> dict[str, str]:
         return {"service": "kavach", "docs": "/docs", "health": "/healthz"}
+
+    # Browsers request /favicon.ico on every visit; answer "no icon" instead of 404.
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> Response:
+        return Response(status_code=204, headers={"cache-control": "public, max-age=86400"})
 
     @app.get("/healthz", response_model=Health)
     async def health() -> Health:
