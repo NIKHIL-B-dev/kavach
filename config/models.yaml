@@ -1,0 +1,35 @@
+# Gemini API model roles and FREE-TIER limits that Kavach budgets against.
+#
+# !! VERIFY ON THE DAY !!  Free-tier limits change often and differ per project.
+# Open Google AI Studio -> your project -> Rate limits, and copy the numbers
+# for the models you pick. Kavach only ever uses `safety_ratio` (80%) of the
+# daily limit, so a live demo never hits a hard 429 mid-way.
+#
+# The API key must come from an AI Studio project WITHOUT billing enabled:
+# such a project cannot be charged; it only returns HTTP 429 when quota ends.
+
+safety_ratio: 0.8
+
+# The protected demo chatbot ("VaultBot"). Gemma has the largest free quota.
+target:
+  id: gemma-3-27b-it
+  rpm: 30
+  rpd: 14400
+
+# Gray-zone judge. Needs structured JSON output, so a Flash-Lite model.
+judge:
+  id: gemini-2.5-flash-lite
+  rpm: 15
+  rpd: 500
+
+# Semantic similarity against the known-attack index (results are cached).
+embedding:
+  id: gemini-embedding-001
+  rpm: 100
+  rpd: 1000
+
+# Adaptive red-team attacker (only used by the benchmark, never at runtime).
+attacker:
+  id: gemma-3-27b-it
+  rpm: 30
+  rpd: 14400

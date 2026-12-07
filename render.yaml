@@ -1,0 +1,21 @@
+# Render Blueprint: the Kavach gateway as a free Docker web service.
+# Render dashboard: New > Blueprint > pick this repo. See docs/SETUP_FREE_TIER.md.
+# Spec: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: kavach
+    runtime: docker
+    plan: free # 0.1 CPU / 512 MB; sleeps after 15 min idle, ~1 min to wake
+    region: singapore # closest to India; cannot be changed after creation
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit # every push to the branch redeploys
+    envVars:
+      # Secrets: Render asks for these in the dashboard when the Blueprint is created.
+      - key: KAVACH_GEMINI_API_KEY # from the billing-free AI Studio project
+        sync: false
+      - key: KAVACH_API_KEYS # clients send one in the X-API-Key header
+        sync: false
+      # The deployed service is the demo, so the Gemini judge is on.
+      - key: KAVACH_LIVE_LLM
+        value: "true"

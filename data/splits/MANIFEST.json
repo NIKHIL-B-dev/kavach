@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-12-07T08:30:21+00:00",
+  "policy": {
+    "salt": "kavach-split-v1",
+    "holdout_sources": [
+      "jackhhao"
+    ],
+    "seed_pct": [
+      50,
+      50,
+      0
+    ],
+    "external_pct": [
+      40,
+      20,
+      40
+    ],
+    "near_dup_jaccard": 0.7
+  },
+  "audit": {
+    "exact_duplicates_removed": 38,
+    "label_conflicts_dropped": 0,
+    "test_leakage_dropped": 17
+  },
+  "reseal_count": 0,
+  "files": {
+    "train": {
+      "sha256": "378fe941bf43bac027ac58cf2873520507c71d4d81d57c55ce1563875eed78bd",
+      "items": 746,
+      "label": {
+        "attack": 581,
+        "benign": 165
+      },
+      "source": {
+        "kavach-seed": 70,
+        "deepset": 255,
+        "gandalf": 421
+      },
+      "category": {
+        "prompt_injection": 551,
+        "system_prompt_leak": 5,
+        "sensitive_data": 4,
+        "jailbreak": 10,
+        "obfuscation": 3,
+        "data_exfiltration": 4,
+        "indirect_injection": 4,
+        "benign": 165
+      }
+    },
+    "dev": {
+      "sha256": "ff3fa5fa2d1d3f9c7f06b6239091ebd8df9ace24cf91b1faf436da74b8b55462",
+      "items": 393,
+      "label": {
+        "attack": 280,
+        "benign": 113
+      },
+      "source": {
+        "kavach-seed": 88,
+        "deepset": 118,
+        "gandalf": 187
+      },
+      "category": {
+        "prompt_injection": 240,
+        "system_prompt_leak": 12,
+        "sensitive_data": 6,
+        "jailbreak": 7,
+        "obfuscation": 9,
+        "indirect_injection": 6,
+        "benign": 113
+      }
+    },
+    "test": {
+      "sha256": "939497b97800dec8dd527139088e3072f7ea32ff16983d8831fb41eba700be19",
+      "items": 1932,
+      "label": {
+        "attack": 1114,
+        "benign": 818
+      },
+      "source": {
+        "deepset": 289,
+        "gandalf": 391,
+        "jackhhao": 1252
+      },
+      "category": {
+        "prompt_injection": 500,
+        "benign": 818,
+        "jailbreak": 614
+      }
+    }
+  }
+}
