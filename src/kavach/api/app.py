@@ -4,8 +4,8 @@ Run locally::
 
     uvicorn kavach.api.app:create_app --factory --port 8080
 
-Every decision is logged as one structured JSON line (shown in the service's
-log stream on Render). Logs never contain the raw text - only a
+Every decision is logged as one structured JSON line (shown in the hosting
+platform's log stream). Logs never contain the raw text - only a
 SHA-256 prefix, length, action, risk and rule ids - so the audit trail itself
 cannot leak user data.
 """
@@ -143,6 +143,11 @@ def create_app(
     @app.get("/docs", include_in_schema=False)
     async def docs() -> HTMLResponse:
         return HTMLResponse(docs_html, headers=docs_headers)
+
+    # Hosting platforms (e.g. SnapDeploy) may health-check "/", so it must answer 2xx.
+    @app.get("/", include_in_schema=False)
+    async def root() -> dict[str, str]:
+        return {"service": "kavach", "docs": "/docs", "health": "/healthz"}
 
     @app.get("/healthz", response_model=Health)
     async def health() -> Health:

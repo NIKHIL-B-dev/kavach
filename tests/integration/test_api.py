@@ -26,6 +26,12 @@ def test_health(client: TestClient) -> None:
     assert body["live_llm"] is False
 
 
+def test_root_answers_platform_health_checks(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json() == {"service": "kavach", "docs": "/docs", "health": "/healthz"}
+
+
 def test_security_headers_present(client: TestClient) -> None:
     headers = client.get("/healthz").headers
     assert "frame-ancestors 'none'" in headers["content-security-policy"]
